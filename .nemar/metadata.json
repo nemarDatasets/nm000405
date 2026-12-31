@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Cortical and subthalamic brain recordings during hand-grip tasks in 16 patients with Parkinson’s disease",
-  "description": "Intraoperative electrocorticography (ECoG) and subthalamic nucleus local field potential (STN LFP) recordings from 16 patients with Parkinson's disease performing a grip-force task during bilateral DBS lead implantation. The dataset comprises 73 runs with subdural sensorimotor ECoG strips, four-contact STN DBS leads, and grip-force channels, resampled to 1 kHz. It supports comparison of cortical and subthalamic signals for movement decoding.",
-  "methods_description": "Signals were acquired with a Grapevine neural interface processor (Ripple), filtered at 0.3-7.5 kHz, digitised at 30 kHz and resampled to 1 kHz. ECoG used subdural strips over sensorimotor cortex; STN LFPs came from Medtronic 3389 DBS leads. Electrodes were localized using co-registered MRI, fluoroscopy and CT with Lead-DBS, and transformed to MNI space.",
+  "description": "Intraoperative electrocorticography (ECoG) from subdural sensorimotor strips and subthalamic nucleus (STN) local field potentials were recorded from 16 patients with Parkinson's disease during a grip-force task performed at bilateral DBS lead implantation. The dataset includes 73 runs with simultaneous grip-force traces, electrode localisations in MNI space, and movement onset events for 11 patients. It supports the comparison of cortical and subthalamic signals for movement decoding, and is a BIDS re-organisation of the Harvard Dataverse replication data.",
+  "methods_description": "Signals were acquired with a Grapevine neural interface processor (Ripple), filtered at 0.3-7.5 kHz, digitised at 30 kHz and resampled to 1 kHz. ECoG came from temporary subdural strips over sensorimotor cortex, and STN LFPs came from the clinical Medtronic 3389 DBS lead. Electrodes were localised with Lead-DBS and fluoroscopy/CT/MRI co-registration and transformed to MNI space. Patients performed a grip-force task intraoperatively.",
   "license": "CC0",
   "dataset_type": "derivative",
   "authors": {
@@ -31,10 +31,10 @@
   },
   "keywords": [
     {
-      "term": "iEEG"
+      "term": "ECoG"
     },
     {
-      "term": "electrocorticography"
+      "term": "intracranial EEG"
     },
     {
       "term": "Parkinson Disease",
@@ -54,6 +54,9 @@
     },
     {
       "term": "deep brain stimulation"
+    },
+    {
+      "term": "grip force"
     }
   ],
   "related_identifiers": [
@@ -109,9 +112,10 @@
     ".eeg",
     ".json",
     ".md",
+    ".py",
     ".tsv",
     ".vhdr",
     ".vmrk"
   ],
-  "source_hash": "4bbfd1c2330fe16780de04948740368de24ffa01521d8dce05475ffbc2ac47b8"
+  "source_hash": "8e21c1884c2e490853b287cdf86feba5922e82409f51788bc0fbce3932da2d05"
 }
