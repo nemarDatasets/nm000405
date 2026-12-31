@@ -61,19 +61,17 @@ stretches already above 0 at the first sample of a run (`movement_ongoing_at_sta
 from the paper's Table 1 (for example 121 vs 128 for sub-000, 138 + 2 vs 205 for sub-014), so the paper's per-patient
 selection is not reproduced; only the rule and the total are. The other 5 participants (sub-002, 003, 011, 012, 015)
 get no events (not in the paper's movement analysis). Code and per-run counts:
-`code/fix-20261102_movement_onsets/` (traces read from the released files in a Voyager Job, 2 Nov 2026). (An earlier
-note on a working branch said the release states no onset rule and quoted 4358 onsets over the 72 distinct runs of all
-16 participants; the rule is in the authors' code, as J. Gadonneix pointed out.)
+`code/fix-20261102_movement_onsets/` (traces read from the released files in a Voyager Job, 2 Nov 2026).
 
 **Localisation method.** For the subdural strips, preoperative MRI, intraoperative fluoroscopy and postoperative CT were aligned (Randazzo et al. 2016). CT and MRI were co-registered with SPM and rendered with Osirix v7.5 and FreeSurfer v5.3. Contacts were projected from the fluoroscopic image onto the cortical surface. The DBS contacts were reconstructed with Lead-DBS: preoperative MRI and postoperative CT were co-registered and normalised to MNI 2009b NLIN ASYM space. All contacts were "localized and transformed into MNI space" (paper, Methods "Electrode localization"; Figure 1B; coordinates in Figure 1—source data 1, elife-75126-fig1-data1.csv). The deposit has subject-level `sub-XXX_electrodes*.tsv` (mm, coordsystem "MNI") for all 16 subjects. The session-level `*_space-mni_electrodes.tsv` of this dataset carry the same positions in metres; their column `atlas_label_AAL3v1` adds an AAL3v1 atlas lookup of these coordinates (ieeg-atlas `coord_regions.py`, nearest labelled voxel; a derived label, not given by the authors). STN contacts are in the subthalamic nucleus per their channel names; AAL3 has no STN label, so their lookup names the nearest AAL3 structure.
 
 ## Units correction (2026-10-16)
 
-The released BrainVision headers declare 0.1 µV per stored unit, but with that scaling every subject's median channel standard deviation is 1.8e7-7.3e7 µV (18-73 V), which is physically impossible for ECoG/STN LFP. The release does not state the true unit, so the voltage channels are now labelled `n/a` in channels.tsv. The stored values are unchanged; relative amplitudes within a recording are unaffected. Review: NEMAR curator, 2026-10-15 (the same recording is also in nm000466).
+The released BrainVision headers declare 0.1 µV per stored unit, but with that scaling every subject's median channel standard deviation is 1.8e7-7.3e7 µV (18-73 V), which is physically impossible for ECoG/STN LFP. The release does not state the true unit, so the voltage channels are now labelled `n/a` in channels.tsv. The stored values are unchanged; relative amplitudes within a recording are unaffected. Review: NEMAR curator, 2026-10-15.
 
 2026-10-17: the four movement channels (`MOV_RIGHT`, `MOV_LEFT`, `MOV_RIGHT_CLEAN`, `MOV_LEFT_CLEAN`, type MISC) are now also labelled `n/a` in channels.tsv, because nothing in the release shows they are in µV. Values unchanged.
 
-## Reading with MNE (added 2026-10-17, version 1.0.4)
+## Reading with MNE (added 2026-10-17, version 1.0.5)
 
 MNE and MNE-BIDS take the scale from the BrainVision header, not from channels.tsv. The headers still declare
 `0.1 µV` per stored unit for every channel, so `mne_bids.read_raw_bids` / `mne.io.read_raw_brainvision` return the ECoG
